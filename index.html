@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SluinDLC Launcher</title>
+<style>
+:root{--bg:#0b0d12;--panel:#121620;--panel2:#191f2b;--stroke:#252d3c;--text:#f1f4fb;--muted:#8993a6;--accent:#8ca8ff;--accent2:#647fe4;--green:#78d7ad;--danger:#ff8f8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 560px at 78% 5%,#202b46 0%,transparent 55%),linear-gradient(135deg,#090b10,#111722 64%,#0c111b);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.app{width:min(1120px,100%);min-height:680px;border:1px solid #2a3242;border-radius:22px;background:rgba(12,15,22,.94);box-shadow:0 30px 90px #0009;overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+aside{background:linear-gradient(180deg,#141a26,#10141d);border-right:1px solid var(--stroke);padding:26px 18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 34px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#a9bbff,#586fc7);display:grid;place-items:center;color:#101522;font-size:20px;font-weight:900;box-shadow:0 6px 24px #718cff55}.brand b{letter-spacing:2px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:4px}
+.nav{display:grid;gap:8px}.nav button{border:0;color:#aab3c4;background:transparent;padding:13px 14px;text-align:left;border-radius:11px;font-size:14px;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active{background:#252e42;color:#fff;box-shadow:inset 0 0 0 1px #3b4964}.nav button:hover{background:#1d2534;color:#fff}.nav .ico{width:18px;text-align:center;color:#9eb2ff}
+.side-bottom{margin-top:auto;border-top:1px solid var(--stroke);padding:18px 8px 0;color:var(--muted);font-size:11px;line-height:1.7}.status{display:flex;gap:8px;align-items:center;color:#b6c4d9}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #78d7ad88}
+main{padding:34px 40px 30px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.eyebrow{font-size:11px;text-transform:uppercase;color:#9aa6bb;letter-spacing:2px}.account{font-size:12px;color:#bdc6d7;background:#171e2a;border:1px solid #293346;padding:9px 13px;border-radius:99px}.account span{color:var(--accent);margin-right:7px}
+.page{display:none}.page.active{display:block}.welcome{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 28px}.hero{height:240px;border-radius:18px;border:1px solid #303c54;background:linear-gradient(115deg,#1c2942,#222d46 44%,#151d2d);position:relative;overflow:hidden;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;margin-bottom:22px}.hero:before{content:"";position:absolute;width:300px;height:300px;right:5%;top:-110px;border:1px solid #738bc455;border-radius:50%;box-shadow:0 0 0 28px #738bc411,0 0 0 58px #738bc40a}.hero:after{content:"✦";position:absolute;right:16%;top:35px;font-size:110px;color:#8ea7ff1b;transform:rotate(12deg)}.hero h2{font-size:38px;letter-spacing:3px;margin:0 0 10px;position:relative}.hero p{font-size:13px;color:#b1bdd3;margin:0;position:relative}.hero-tag{position:absolute;right:28px;bottom:24px;font-size:10px;color:#c7d2ea;letter-spacing:1.7px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(180deg,#171d28,#131923);border:1px solid var(--stroke);border-radius:15px;padding:18px}.label{display:block;color:#9ca8bc;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:10px}.select,input[type=text],input[type=number]{width:100%;border:1px solid #30394a;background:#0f141e;color:#f1f4fb;border-radius:10px;padding:12px 13px;font:inherit;font-size:13px;outline:none}.select:focus,input:focus{border-color:#819cff;box-shadow:0 0 0 3px #819cff20}.inline{display:flex;gap:10px}.inline .select{flex:1}.play{width:100%;margin-top:16px;border:0;border-radius:12px;padding:16px;background:linear-gradient(100deg,#9db3ff,#6f87e9);color:#11182b;font-weight:800;letter-spacing:2px;font-size:14px;cursor:pointer;box-shadow:0 9px 26px #6f87e944;transition:.18s}.play:hover{transform:translateY(-1px);filter:brightness(1.07)}.footnote{font-size:11px;color:#778399;margin-top:12px;line-height:1.5}
+.settings-title{font-size:26px;margin:0 0 8px}.settings-sub{color:var(--muted);font-size:13px;margin:0 0 24px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting{background:#151b26;border:1px solid var(--stroke);border-radius:14px;padding:17px}.setting.full{grid-column:1/-1}.setting-top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:12px}.setting strong{font-size:13px;font-weight:600}.hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}.range-row{display:flex;align-items:center;gap:12px}.range-row input{flex:1;accent-color:#92a8ff}.value{min-width:42px;text-align:right;color:#cbd6f3;font-size:13px;font-weight:700}.toggle{appearance:none;width:38px;height:22px;background:#343d4f;border-radius:99px;position:relative;cursor:pointer;transition:.2s;flex:none}.toggle:after{content:"";width:16px;height:16px;position:absolute;left:3px;top:3px;background:#d6dbea;border-radius:50%;transition:.2s}.toggle:checked{background:#748ce8}.toggle:checked:after{left:19px;background:#fff}.savebar{margin-top:18px;display:flex;align-items:center;justify-content:space-between}.save{background:#283653;color:#e2e9ff;border:1px solid #40547e;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer}.save:hover{background:#33466e}.toast{position:fixed;right:26px;bottom:24px;background:#202b3d;border:1px solid #40516e;color:#e8efff;border-radius:12px;padding:13px 16px;font-size:13px;box-shadow:0 12px 40px #0008;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.update-progress{height:7px;background:#0d121b;border-radius:99px;overflow:hidden;margin-top:12px}.update-progress>div{height:100%;width:0;background:linear-gradient(90deg,#8ca8ff,#78d7ad);transition:width .2s}.update-actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
+.account-actions{display:flex;align-items:center;gap:9px}.offline-card{margin:0 0 16px}.offline-card .inline input{flex:1;min-width:0}.offline-card .save{white-space:nowrap}.account-kind{color:#9fb2ff;font-size:10px;margin-left:6px}.account-btn,.small-btn{border:1px solid #3a4967;background:#202a3d;color:#dfe7ff;border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer}.account-btn.primary{background:#758be8;color:#10172a;border-color:#879cff;font-weight:800}.account-btn:disabled,.play:disabled{opacity:.5;cursor:not-allowed;transform:none}.runtime-status{margin-top:16px;padding:14px 16px;border:1px solid #293346;background:#111722;border-radius:13px}.runtime-status b{font-size:12px}.runtime-status p{margin:6px 0 0;color:#9aa6bb;font-size:12px;line-height:1.5}.logbox{margin-top:10px;max-height:130px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#98a7c2;font:11px/1.5 Consolas,monospace;background:#090d14;border:1px solid #202a3a;border-radius:10px;padding:10px}.file-row{display:flex;gap:9px;align-items:center}.file-row input{flex:1;min-width:0}.file-name{font-size:11px;color:#aab8d1;overflow-wrap:anywhere;margin-top:7px}.play{letter-spacing:1px}.hidden{display:none!important}
+@media(max-width:800px){body{padding:0}.app{border-radius:0;min-height:100vh;grid-template-columns:1fr}aside{padding:14px 16px;border-right:0;border-bottom:1px solid var(--stroke)}.brand{padding:0 4px 12px}.nav{grid-template-columns:1fr 1fr}.side-bottom{display:none}main{padding:24px 18px}.hero{height:205px}.grid,.settings-grid{grid-template-columns:1fr}.setting.full{grid-column:auto}.top{margin-bottom:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">S</div><div><b>SLUIN DLC</b><small>LAUNCHER</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">◈</span>Главная</button>
+    <button data-page="settings"><span class="ico">⚙</span>Настройки</button>
+  </nav>
+  <div class="side-bottom"><div class="status"><i class="dot"></i>Игровой движок подключён</div><div>Клиент SluinDLC · 56.0.0</div><div>Windows-лаунчер</div></div>
+</aside>
+<main>
+  <div class="top"><div class="eyebrow">MINECRAFT CLIENT</div><div class="account-actions"><div class="account" id="accountLabel"><span>●</span>Не выполнен вход</div><button class="account-btn" id="signIn">Microsoft</button><button class="account-btn hidden" id="signOut">Выйти</button></div></div>
+  <section class="page active" id="home">
+    <h1 class="welcome">С возвращением</h1><p class="sub">Выбери версию и настрой запуск своего клиента.</p>
+    <div class="hero"><h2>SLUIN DLC</h2><p>Твой клиент. Твои настройки. Твоя игра.</p><div class="hero-tag">Fabric · Minecraft</div></div>
+    <div class="card offline-card">
+      <label class="label" for="offlineName">Вход без Microsoft — игровой ник</label>
+      <div class="inline"><input id="offlineName" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Например, Furkaa"><button class="save" id="offlineSignIn" type="button">Войти по нику</button></div>
+      <div class="footnote">Подходит для одиночной игры и серверов, разрешающих оффлайн-вход. Серверы с проверкой лицензии потребуют официальный аккаунт.</div>
+    </div>
+    <div class="grid">
+      <div class="card"><label class="label" for="version">Версия Minecraft</label><select class="select" id="version"><option value="1.21.11">1.21.11 · SluinDLC</option><option value="1.21.10">1.21.10</option><option value="1.21.8">1.21.8</option><option value="1.21.4">1.21.4</option><option value="1.20.4">1.20.4</option></select><div class="footnote">В полноценном лаунчере список будет формироваться из установленных и доступных версий.</div></div>
+      <div class="card"><label class="label">Профиль клиента</label><div style="font-size:17px;font-weight:700;margin:2px 0 7px">SluinDLC 56.0.0</div><div style="font-size:12px;color:#8993a6">Fabric · Minecraft 1.21.11 · Java 21+</div><div class="footnote">Выбери JAR клиента в настройках. Лаунчер проверит совместимость перед запуском.</div></div>
+    </div>
+    <button class="play" id="play">ИГРАТЬ</button>
+    <div class="runtime-status"><b id="runtimeTitle">Лаунчер не подключён</b><p id="runtimeMessage">Введи игровой ник без Microsoft, выбери JAR SluinDLC в настройках и нажми «Играть». При первом запуске будут загружены Minecraft и Fabric.</p><div class="logbox" id="logbox">Здесь будут отображаться установка, загрузка файлов и сообщения запуска.</div></div>
+  </section>
+  <section class="page" id="settings">
+    <h1 class="settings-title">Настройки лаунчера</h1><p class="settings-sub">Настрой память, Java и параметры запуска.</p>
+    <div class="settings-grid">
+      <div class="setting"><div class="setting-top"><strong>Выделенная оперативная память</strong><span class="value" id="ramValue">4 ГБ</span></div><div class="range-row"><input id="ram" type="range" min="2" max="16" step="1" value="4"><span class="hint">2–16 ГБ</span></div><div class="hint">Рекомендуется выделять не больше половины доступной RAM.</div></div>
+      <div class="setting"><div class="setting-top"><strong>Разрешение окна</strong></div><select id="resolution" class="select"><option>По умолчанию</option><option>1280 × 720</option><option>1600 × 900</option><option>1920 × 1080</option><option>2560 × 1440</option></select><div class="hint">Размер окна игры при запуске.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Путь к Java</strong></div><div class="file-row"><input id="java" type="text" placeholder="Автоматический поиск Java"><button class="save" id="browseJava" type="button">Обзор</button><button class="save" id="autoJava" type="button">Авто</button></div><div class="hint">Для SluinDLC требуется Java 21 или новее (64-bit). Если путь пустой, лаунчер ищет java в PATH.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Файл клиента SluinDLC (.jar)</strong></div><div class="file-row"><input id="clientJarPath" type="text" placeholder="Выбери sluindlc-56.0.0.jar" readonly><button class="save" id="browseClientJar" type="button">Выбрать JAR</button></div><div class="hint">Лаунчер скопирует выбранный JAR в папку mods выбранной установки.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Папка Minecraft</strong></div><div class="file-row"><input id="gameDir" type="text" placeholder="Папка установки"><button class="save" id="browseGameDir" type="button">Обзор</button></div><div class="hint">По умолчанию используется отдельная папка .sluindlc, чтобы не смешивать этот клиент с другими сборками.</div></div>
+      <div class="setting"><div class="setting-top"><strong>Закрывать лаунчер после запуска</strong><input id="closeAfter" class="toggle" type="checkbox"></div><div class="hint">Автоматически закрыть окно после старта игры.</div></div>
+      <div class="setting"><div class="setting-top"><strong>Проверять обновления лаунчера</strong><input id="updates" class="toggle" type="checkbox" checked></div><div class="hint">Автоматически искать новые версии самого SluinDLC Launcher при запуске.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Источник обновлений</strong><button class="save" id="saveUpdateSource" type="button">Сохранить источник</button></div><input id="updateSource" type="text" placeholder="GitHub: владелец/репозиторий или HTTPS-адрес"><div class="hint">Лучше использовать публичный GitHub-репозиторий в формате owner/repo. Можно указать HTTPS-папку, где размещены latest.yml и установщик. Токен GitHub в лаунчере не нужен и не должен сюда вводиться.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Обновление лаунчера</strong><div class="update-actions"><button class="save" id="checkUpdates" type="button">Проверить сейчас</button><button class="save hidden" id="installUpdate" type="button">Установить обновление</button></div></div><div class="hint" id="updateStatus">Сначала укажи источник обновлений: публичный GitHub owner/repo или HTTPS-сервер.</div><div class="update-progress"><div id="updateProgressFill"></div></div></div>
+      <div class="setting"><div class="setting-top"><strong>Сворачивать в трей</strong><input id="tray" class="toggle" type="checkbox"></div><div class="hint">Вместо закрытия оставлять лаунчер в области уведомлений.</div></div>
+      <div class="setting"><div class="setting-top"><strong>Запоминать выбранную версию</strong><input id="rememberVersion" class="toggle" type="checkbox" checked></div><div class="hint">Открывать лаунчер с последней выбранной версией.</div></div>
+    </div>
+    <div class="savebar"><span class="hint">Настройки хранятся локально на этом компьютере.</span><button class="save" id="save">Сохранить настройки</button></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const toast = (message) => { const node = $('toast'); node.textContent = message; node.classList.add('show'); setTimeout(() => node.classList.remove('show'), 3500); };
+const state = { account: null, busy: false, unsubscribe: null };
+const settingsKeys = ['version','ram','resolution','java','gameDir','clientJarPath','closeAfter','updates','tray','rememberVersion'];
+
+function setStatus(title, message) { $('runtimeTitle').textContent = title; $('runtimeMessage').textContent = message || ''; }
+function setAccount(account) {
+  state.account = account && account.authenticated ? account : null;
+  const kind = state.account?.type === 'offline' ? 'ОФФЛАЙН' : 'MICROSOFT';
+  $('accountLabel').innerHTML = state.account
+    ? `<span>●</span>${escapeHtml(state.account.name)}<small class="account-kind">${kind}</small>`
+    : '<span>●</span>Не выполнен вход';
+  $('signOut').classList.toggle('hidden', !state.account);
+  if (state.account?.type === 'offline') $('offlineName').value = state.account.name;
+}
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function log(message) {
+  const box = $('logbox');
+  const line = `[${new Date().toLocaleTimeString()}] ${String(message || '')}`;
+  box.textContent = (box.textContent === 'Здесь будут отображаться установка, загрузка файлов и сообщения запуска.' ? '' : box.textContent + '\n') + line;
+  box.scrollTop = box.scrollHeight;
+}
+function readSettings() {
+  return {
+    version: $('version').value,
+    ram: Number($('ram').value),
+    resolution: $('resolution').value,
+    java: $('java').value,
+    gameDir: $('gameDir').value,
+    clientJarPath: $('clientJarPath').value,
+    closeAfter: $('closeAfter').checked,
+    updates: $('updates').checked,
+    tray: $('tray').checked,
+    rememberVersion: $('rememberVersion').checked
+  };
+}
+function applySettings(settings) {
+  if (!settings) return;
+  for (const key of settingsKeys) {
+    if (settings[key] === undefined || !$ (key)) continue;
+    if ($ (key).type === 'checkbox') $ (key).checked = !!settings[key];
+    else $ (key).value = settings[key];
+  }
+  $('ramValue').textContent = $('ram').value + ' ГБ';
+}
+async function saveSettings() {
+  try {
+    const saved = await window.sluindlc.saveSettings(readSettings());
+    applySettings(saved);
+    toast('Настройки сохранены');
+  } catch (error) { toast(error.message || 'Не удалось сохранить настройки'); }
+}
+function fillVersions(versions, savedVersion) {
+  const select = $('version');
+  select.innerHTML = '';
+  const all = Array.isArray(versions) ? versions : [];
+  for (const version of all) {
+    const option = document.createElement('option');
+    option.value = version.id;
+    option.textContent = `${version.id} · релиз`;
+    select.appendChild(option);
+  }
+  if (!all.some(v => v.id === savedVersion) && savedVersion) {
+    const option = document.createElement('option');
+    option.value = savedVersion;
+    option.textContent = `${savedVersion} · выбранная версия`;
+    select.insertBefore(option, select.firstChild);
+  }
+  if (savedVersion) select.value = savedVersion;
+  if (!select.value && all.length) select.value = all[0].id;
+}
+
+for (const button of document.querySelectorAll('.nav button')) {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.nav button').forEach(item => item.classList.toggle('active', item === button));
+    document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === button.dataset.page));
+  });
+}
+$('ram').addEventListener('input', () => $('ramValue').textContent = $('ram').value + ' ГБ');
+$('save').addEventListener('click', saveSettings);
+$('autoJava').addEventListener('click', () => { $('java').value = ''; saveSettings(); });
+$('browseJava').addEventListener('click', async () => { const value = await window.sluindlc.browseJava(); if (value) $('java').value = value; });
+$('browseClientJar').addEventListener('click', async () => { const value = await window.sluindlc.browseClientJar(); if (value) { $('clientJarPath').value = value; toast('JAR клиента выбран'); } });
+$('browseGameDir').addEventListener('click', async () => { const value = await window.sluindlc.browseGameDir(); if (value) $('gameDir').value = value; });
+$('version').addEventListener('change', () => { if ($('rememberVersion').checked) saveSettings(); });
+$('saveUpdateSource').addEventListener('click', async () => {
+  const button = $('saveUpdateSource');
+  button.disabled = true;
+  try {
+    const result = await window.sluindlc.saveUpdateSource($('updateSource').value);
+    if (!result.configured) {
+      $('updateStatus').textContent = 'Источник очищен. Автообновления отключены до настройки нового источника.';
+      toast('Источник обновлений отключён');
+    } else {
+      $('updateStatus').textContent = `Источник сохранён: ${result.source}. Выполняю проверку…`;
+      toast('Источник обновлений сохранён');
+      const check = await window.sluindlc.checkLauncherUpdates();
+      if (check?.reason === 'development') $('updateStatus').textContent = 'Источник сохранён. Проверка будет доступна после установки Windows-версии лаунчера.';
+      else if (check?.reason === 'not-configured') $('updateStatus').textContent = 'Источник не удалось подключить. Проверь owner/repo или HTTPS-адрес.';
+    }
+  } catch (error) {
+    $('updateStatus').textContent = error.message || 'Не удалось сохранить источник обновлений.';
+    toast(error.message || 'Ошибка источника обновлений');
+  } finally { button.disabled = false; }
+});
+
+$('checkUpdates').addEventListener('click', async () => {
+  $('checkUpdates').disabled = true;
+  $('updateStatus').textContent = 'Проверяю обновления…';
+  try {
+    const result = await window.sluindlc.checkLauncherUpdates();
+    if (result?.reason === 'not-configured') $('updateStatus').textContent = 'Источник обновлений не задан. Введи публичный GitHub owner/repo или HTTPS-адрес выше.';
+    else if (result?.reason === 'development') $('updateStatus').textContent = 'Проверка обновлений работает в установленной версии лаунчера, а не в режиме разработки.';
+    else if (result?.reason === 'disabled') $('updateStatus').textContent = 'Автоматическая проверка выключена в настройках.';
+  } catch (error) {
+    $('updateStatus').textContent = error.message || 'Не удалось проверить обновления.';
+  } finally { $('checkUpdates').disabled = false; }
+});
+$('installUpdate').addEventListener('click', async () => {
+  $('installUpdate').disabled = true;
+  try {
+    await window.sluindlc.installLauncherUpdate();
+    $('updateStatus').textContent = 'Закрываю лаунчер и устанавливаю обновление…';
+  } catch (error) {
+    $('installUpdate').disabled = false;
+    $('updateStatus').textContent = error.message || 'Не удалось установить обновление.';
+  }
+});
+
+$('offlineSignIn').addEventListener('click', async () => {
+  const username = $('offlineName').value.trim();
+  $('offlineSignIn').disabled = true;
+  try {
+    const account = await window.sluindlc.signInOffline(username);
+    setAccount(account);
+    setStatus('Оффлайн-профиль готов', `Вход выполнен под ником ${account.name}. Теперь можно запускать одиночную игру и заходить на серверы с оффлайн-доступом.`);
+    log(`Оффлайн-вход выполнен: ${account.name}`);
+    toast(`Вход выполнен: ${account.name}`);
+  } catch (error) {
+    setStatus('Не удалось войти по нику', error.message);
+    log(`Ошибка оффлайн-входа: ${error.message}`);
+    toast(error.message || 'Проверь игровой ник');
+  } finally {
+    $('offlineSignIn').disabled = false;
+  }
+});
+$('offlineName').addEventListener('keydown', event => {
+  if (event.key === 'Enter') $('offlineSignIn').click();
+});
+
+$('signIn').addEventListener('click', async () => {
+  $('signIn').disabled = true;
+  setStatus('Выполняю вход…', 'Открылось официальное окно Microsoft. Пароль вводится только на стороне Microsoft.');
+  log('Запрос авторизации Microsoft.');
+  try { const account = await window.sluindlc.signIn(); setAccount(account); setStatus('Аккаунт подключён', `Вошёл как ${account.name}. Теперь можно запускать Minecraft.`); log(`Вход выполнен: ${account.name}`); toast('Microsoft-аккаунт подключён'); }
+  catch (error) { setStatus('Вход не выполнен', error.message); log(`Ошибка входа: ${error.message}`); toast(error.message); }
+  finally { $('signIn').disabled = false; }
+});
+$('signOut').addEventListener('click', async () => { await window.sluindlc.signOut(); setAccount(null); setStatus('Выход выполнен', 'Введи игровой ник в поле «Войти по нику» или подключи Microsoft-аккаунт.'); log('Выход из аккаунта.'); });
+$('play').addEventListener('click', async () => {
+  if (state.busy) return;
+  await saveSettings();
+  state.busy = true; $('play').disabled = true; $('play').textContent = 'ЗАПУСК…';
+  setStatus('Подготавливаю игру…', 'Проверяю аккаунт, совместимость JAR и устанавливаю Fabric.');
+  log(`Запрос запуска Minecraft ${$('version').value}.`);
+  try { await window.sluindlc.play($('version').value); }
+  catch (error) { setStatus('Не удалось запустить игру', error.message); log(`Ошибка запуска: ${error.message}`); toast(error.message); }
+  finally { state.busy = false; $('play').disabled = false; $('play').textContent = 'ИГРАТЬ'; }
+});
+
+window.sluindlc.onEvent(event => {
+  if (!event) return;
+  if (event.type === 'status') setStatus(event.message, event.account ? `Аккаунт: ${event.account}` : '');
+  else if (event.type === 'log') log(event.message);
+  else if (event.type === 'error') { setStatus('Ошибка', event.message); log(`ОШИБКА: ${event.message}`); }
+  else if (event.type === 'account') setAccount(event);
+  else if (event.type === 'game-started') { setStatus('Minecraft запущен', 'Игра открыта. Лаунчер можно оставить открытым.'); log('Процесс Minecraft запущен.'); }
+  else if (event.type === 'game-exit') { setStatus('Minecraft закрыт', event.message); log(event.message); }
+  else if (event.type === 'progress') log(event.message);
+  else if (event.type === 'update-status') { $('updateStatus').textContent = event.message; log(event.message); }
+  else if (event.type === 'update-available') { $('updateStatus').textContent = event.message; $('installUpdate').classList.add('hidden'); $('updateProgressFill').style.width = '0%'; log(event.message); }
+  else if (event.type === 'update-not-available') { $('updateStatus').textContent = event.message; $('updateProgressFill').style.width = '0%'; log(event.message); }
+  else if (event.type === 'update-progress') { $('updateStatus').textContent = event.message; $('updateProgressFill').style.width = `${event.percent || 0}%`; }
+  else if (event.type === 'update-downloaded') { $('updateStatus').textContent = event.message; $('updateProgressFill').style.width = '100%'; $('installUpdate').classList.remove('hidden'); log(event.message); toast('Обновление лаунчера загружено'); }
+  else if (event.type === 'update-error') { $('updateStatus').textContent = event.message; log(event.message); }
+  else if (event.type === 'update-unconfigured' || event.type === 'update-unavailable-mode') { $('updateStatus').textContent = event.message; }
+});
+
+(async function init() {
+  try {
+    const startup = await window.sluindlc.getStartup();
+    applySettings(startup.settings);
+    $('updateSource').value = startup.updateSource || '';
+    setAccount(startup.account);
+    if (startup.packaged) $('updateStatus').textContent = startup.updateSource ? `Версия лаунчера ${startup.launcherVersion}. Источник: ${startup.updateSource}. Проверяю обновления.` : `Версия лаунчера ${startup.launcherVersion}. Укажи источник обновлений в настройках.`;
+    else $('updateStatus').textContent = `Версия ${startup.launcherVersion || 'dev'}. Для проверки автообновлений собери и установи Windows-версию лаунчера.`;
+    const versions = await window.sluindlc.getVersions();
+    fillVersions(versions, startup.settings?.version || '1.21.11');
+    if (startup.account?.type === 'offline') setStatus('Оффлайн-профиль восстановлен', `Текущий игровой ник: ${startup.account.name}.`);
+    else if (startup.account) setStatus('Аккаунт подключён', `Вошёл как ${startup.account.name}.`);
+    else setStatus('Введи игровой ник', 'Нажми «Войти по нику». Microsoft-аккаунт для оффлайн-профиля не нужен.');
+    log(`Список релизов Minecraft получен: ${versions.length} версий.`);
+  } catch (error) {
+    setStatus('Нет соединения с сервисами Minecraft', error.message);
+    log(error.message);
+  }
+})();
+</script>
+</body></html>
