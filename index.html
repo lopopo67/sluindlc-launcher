@@ -26,6 +26,7 @@ main{padding:34px 40px 30px;min-width:0}.top{display:flex;align-items:center;jus
   <nav class="nav">
     <button class="active" data-page="home"><span class="ico">◈</span>Главная</button>
     <button data-page="settings"><span class="ico">⚙</span>Настройки</button>
+    <button data-page="updatesPage"><span class="ico">↻</span>Обновления</button>
   </nav>
   <div class="side-bottom"><div class="status"><i class="dot"></i>Игровой движок подключён</div><div>Клиент SluinDLC · 56.0.0</div><div>Windows-лаунчер</div></div>
 </aside>
@@ -56,12 +57,19 @@ main{padding:34px 40px 30px;min-width:0}.top{display:flex;align-items:center;jus
       <div class="setting full"><div class="setting-top"><strong>Папка Minecraft</strong></div><div class="file-row"><input id="gameDir" type="text" placeholder="Папка установки"><button class="save" id="browseGameDir" type="button">Обзор</button></div><div class="hint">По умолчанию используется отдельная папка .sluindlc, чтобы не смешивать этот клиент с другими сборками.</div></div>
       <div class="setting"><div class="setting-top"><strong>Закрывать лаунчер после запуска</strong><input id="closeAfter" class="toggle" type="checkbox"></div><div class="hint">Автоматически закрыть окно после старта игры.</div></div>
       <div class="setting"><div class="setting-top"><strong>Проверять обновления лаунчера</strong><input id="updates" class="toggle" type="checkbox" checked></div><div class="hint">Автоматически искать новые версии самого SluinDLC Launcher при запуске.</div></div>
-      <div class="setting full"><div class="setting-top"><strong>Источник обновлений</strong><button class="save" id="saveUpdateSource" type="button">Сохранить источник</button></div><input id="updateSource" type="text" placeholder="GitHub: владелец/репозиторий или HTTPS-адрес"><div class="hint">Лучше использовать публичный GitHub-репозиторий в формате owner/repo. Можно указать HTTPS-папку, где размещены latest.yml и установщик. Токен GitHub в лаунчере не нужен и не должен сюда вводиться.</div></div>
-      <div class="setting full"><div class="setting-top"><strong>Обновление лаунчера</strong><div class="update-actions"><button class="save" id="checkUpdates" type="button">Проверить сейчас</button><button class="save hidden" id="installUpdate" type="button">Установить обновление</button></div></div><div class="hint" id="updateStatus">Сначала укажи источник обновлений: публичный GitHub owner/repo или HTTPS-сервер.</div><div class="update-progress"><div id="updateProgressFill"></div></div></div>
+
+
       <div class="setting"><div class="setting-top"><strong>Сворачивать в трей</strong><input id="tray" class="toggle" type="checkbox"></div><div class="hint">Вместо закрытия оставлять лаунчер в области уведомлений.</div></div>
       <div class="setting"><div class="setting-top"><strong>Запоминать выбранную версию</strong><input id="rememberVersion" class="toggle" type="checkbox" checked></div><div class="hint">Открывать лаунчер с последней выбранной версией.</div></div>
     </div>
     <div class="savebar"><span class="hint">Настройки хранятся локально на этом компьютере.</span><button class="save" id="save">Сохранить настройки</button></div>
+  </section>
+  <section class="page" id="updatesPage">
+    <h1 class="settings-title">Обновления лаунчера</h1>
+    <p class="settings-sub">Проверяй новые версии SluinDLC Launcher и устанавливай их прямо здесь.</p>
+    <div class="settings-grid">
+      <div class="setting full"><div class="setting-top"><strong>Источник обновлений</strong><button class="save" id="saveUpdateSource" type="button">Сохранить источник</button></div><input id="updateSource" type="text" placeholder="GitHub: владелец/репозиторий или HTTPS-адрес"><div class="hint">Лучше использовать публичный GitHub-репозиторий в формате owner/repo. Можно указать HTTPS-папку, где размещены latest.yml и установщик. Токен GitHub в лаунчере не нужен и не должен сюда вводиться.</div></div>
+      <div class="setting full"><div class="setting-top"><strong>Обновление лаунчера</strong><div class="update-actions"><button class="save" id="checkUpdates" type="button">Проверить сейчас</button><button class="save hidden" id="installUpdate" type="button">Установить обновление</button></div></div><div class="hint" id="updateStatus">Сначала укажи источник обновлений: публичный GitHub owner/repo или HTTPS-сервер.</div><div class="update-progress"><div id="updateProgressFill"></div></div></div>    </div>
   </section>
 </main>
 </div>

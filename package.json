@@ -1,6 +1,6 @@
 {
   "name": "sluindlc-launcher",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "SluinDLC Minecraft launcher for Windows with offline login, Fabric setup and GitHub/HTTPS auto-updates",
   "main": "main.js",
